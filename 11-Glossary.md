@@ -9,7 +9,6 @@ The following files were used as context for generating this wiki page:
 
 - [README.md](https://github.com/rmems/agoge-forger/blob/main/README.md)
 - [pyproject.toml](https://github.com/rmems/agoge-forger/blob/main/pyproject.toml)
-- [rust-tools/Cargo.lock](https://github.com/rmems/agoge-forger/blob/main/rust-tools/Cargo.lock)
 - [src/agoge_forger/artifacts/safetensors_io.py](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/artifacts/safetensors_io.py)
 - [src/agoge_forger/config.py](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/config.py)
 - [src/agoge_forger/manifests.py](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/manifests.py)
@@ -25,7 +24,7 @@ The following files were used as context for generating this wiki page:
 
 
 
-This page provides definitions for codebase-specific terms, abbreviations, and domain concepts used throughout the `agoge-forger` project. It serves as a bridge between the high-level fine-tuning concepts and their specific implementations in the Python and Rust source code.
+This page provides definitions for codebase-specific terms, abbreviations, and domain concepts used throughout the `agoge-forger` project. It serves as a bridge between the high-level fine-tuning concepts and their specific implementations in the Python source code.
 
 ## Core Training Concepts
 
@@ -164,7 +163,7 @@ Sources: [src/agoge_forger/config.py:24](https://github.com/rmems/agoge-forger/b
 
 ---
 
-*Last updated: 2026-07-30*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7c145871` (main @ 0.1.0)*
+*Last updated: 2026-09-16*
+*Updated by: KAI (Muse) — wiki refresh 2026-09-16*
+*Package tip reference: `e126142` (main @ 0.1.0)*
 *DeepWiki commit: `cc020b8b` · generated 2026-07-29T06:07:27.878146*

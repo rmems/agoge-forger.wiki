@@ -14,54 +14,50 @@ The following files were used as context for generating this wiki page:
 
 
 
-The `agoge-forger` project includes comprehensive infrastructure-as-code (IaC) and automated CI/CD pipelines to support GPU-accelerated training and cross-language development. The infrastructure layer is built on **Terraform**, providing scaffolds for major cloud providers, while the automation layer utilizes **GitHub Actions** to validate Python, Rust, and Julia components.
+The `agoge-forger` project automates validation of its Python/PyTorch core with
+GitHub Actions: contract gates (`config_contract_gate.yml`,
+`consumer_contract.yml`), the PR quality gate (`pr_quality_gate.yml`: ruff,
+mypy, pytest), the Python smoke test, and static analysis via **DeepSource**
+(Python + secrets analyzers, `.deepsource.toml`). For details, see
+[GitHub Actions Workflows](9.2-GitHub-Actions-Workflows).
 
-### Cloud Infrastructure Overview
+> **Historical:** the Terraform cloud-infrastructure scaffolds described in
+> [Cloud Infrastructure (Terraform)](9.1-Cloud-Infrastructure-Terraform) were
+> removed — there is no `infra/` directory at tip. The page is kept for
+> provenance.
 
-The `infra/` directory contains optional HCL/Terraform scaffolds designed to deploy GPU-equipped compute nodes for training workloads [infra/README.md:1-7](https://github.com/rmems/agoge-forger/blob/main/infra/README.md). These configurations automate the provisioning of hardware and the initialization of the software stack required for LLM fine-tuning.
-
-The infrastructure is organized into reusable components and environment-specific configurations:
-*   **Modules**: Reusable Terraform components located in `infra/terraform/modules/` [infra/terraform/README.md:3-3](https://github.com/rmems/agoge-forger/blob/main/infra/terraform/README.md).
-*   **Environments**: Provider-specific configurations for AWS, Azure, DigitalOcean, and IBM Cloud located in `infra/terraform/environments/` [infra/terraform/README.md:4-4](https://github.com/rmems/agoge-forger/blob/main/infra/terraform/README.md).
-*   **State Management**: Uses local state by default, with a roadmap to migrate to HCP Terraform remote state [infra/terraform/README.md:6-7](https://github.com/rmems/agoge-forger/blob/main/infra/terraform/README.md).
-*   **Cloud-Init Scripts**: Shell scripts that handle NVIDIA driver installation and container runtime setup (e.g., `setup-nvidia-container.sh`, `setup-python-gpu.sh`).
-
-For details on provisioning GPU nodes and using the `make tf-validate` command, see [Cloud Infrastructure (Terraform)](9.1-Cloud-Infrastructure-Terraform).
-
-**Sources:** [infra/README.md:1-7](https://github.com/rmems/agoge-forger/blob/main/infra/README.md), [infra/terraform/README.md:1-8](https://github.com/rmems/agoge-forger/blob/main/infra/terraform/README.md)
+**Sources:** [.github/workflows/pr_quality_gate.yml:35-46](https://github.com/rmems/agoge-forger/blob/main/.github/workflows/pr_quality_gate.yml), [.deepsource.toml:1-10](https://github.com/rmems/agoge-forger/blob/main/.deepsource.toml)
 
 ### CI/CD Workflows
 
-The repository uses GitHub Actions to maintain code quality and verify functionality across its multi-language codebase. These workflows are triggered on push, pull request, or manual dispatch. A primary component is the `python_smoke_test.yml`, which allows for manual triggering with configurable model IDs and workload types (inference, eval, or inspect).
+The repository uses GitHub Actions to maintain code quality and verify the Python/PyTorch core. These workflows are triggered on push, pull request, or manual dispatch. A primary component is the `python_smoke_test.yml`, which allows for manual triggering with configurable model IDs and workload types (inference, eval, or inspect).
 
 | Workflow | Purpose | Key Actions |
 | :--- | :--- | :--- |
 | **Python Smoke Test** | Validates core training/eval logic. | Runs `scripts/smoke_test.py` with `uv`, executes model inspection, and performs a "smoke" run with artifact uploads. |
-| **Rust Smoke Test** | Ensures safety of Rust tools. | Runs `cargo check`, `clippy`, `fmt`, and `test` within the `rust-tools/` workspace. |
-| **Julia Smoke Test** | Validates Julia integrations. | Verifies environment for future SpikenautDistill.jl integrations. |
-| **Security Scan** | Identifies vulnerabilities. | Runs Snyk SCA, `pytest`, and `cargo clippy`. |
+> **Removed 2026-09-02 (#113):** the Rust and Julia smoke workflows are gone with the PyTorch-core scope change.
+| **Static Analysis** | Flags issues and secrets. | DeepSource Python + secrets analyzers (`.deepsource.toml`). |
 
 For details on workflow triggers, artifact retention (set to 14 days for smoke tests), and dispatch inputs, see [GitHub Actions Workflows](9.2-GitHub-Actions-Workflows).
 
-**Sources:** [infra/README.md:1-7](https://github.com/rmems/agoge-forger/blob/main/infra/README.md), [infra/terraform/README.md:1-8](https://github.com/rmems/agoge-forger/blob/main/infra/terraform/README.md)
+**Sources:** [.github/workflows/pr_quality_gate.yml:35-46](https://github.com/rmems/agoge-forger/blob/main/.github/workflows/pr_quality_gate.yml), [.deepsource.toml:1-10](https://github.com/rmems/agoge-forger/blob/main/.deepsource.toml)
 
 ### System Mapping: Infrastructure to Code
 
 The following diagram illustrates how the Infrastructure and CI/CD components interact with the codebase and external cloud providers.
 
 **Infrastructure & Pipeline Architecture**
+> **Historical:** the Terraform/IaC nodes in the diagrams below no longer exist
+> at tip (no `infra/` directory). They are kept for provenance alongside the
+> live CI automation path.
+
 ```mermaid
 graph TD
-    subgraph "Cloud_Infrastructure_Space"
-        TF["Terraform_HCL"] -- "provisions" --> GPU_NODE["GPU_Instance"]
-        SH["setup-training-node.sh"] -- "configures" --> GPU_NODE
-    end
-
     subgraph "Code_Entity_Space"
-        MAKE["Makefile"] -- "executes" --> TF_VAL["make tf-validate"]
         GHA["python_smoke_test.yml"] -- "runs" --> SMOKE["scripts/smoke_test.py"]
         SMOKE -- "calls" --> TRAIN["agoge train-qlora"]
         SMOKE -- "calls" --> EVAL["agoge smoke-eval"]
+        PRGATE["pr_quality_gate.yml"] -- "runs" --> RUFF["ruff / mypy / pytest"]
     end
 
     subgraph "Artifact_Space"
@@ -69,13 +65,14 @@ graph TD
         SMOKE -- "generates" --> MANIFEST["manifest.json"]
     end
 
-    TF_VAL -.-> TF
-    GPU_NODE -.-> TRAIN
     MANIFEST -.-> ARTS
 ```
-**Sources:** [infra/README.md:1-7](https://github.com/rmems/agoge-forger/blob/main/infra/README.md), [infra/terraform/README.md:1-8](https://github.com/rmems/agoge-forger/blob/main/infra/terraform/README.md)
+**Sources:** [.github/workflows/pr_quality_gate.yml:35-46](https://github.com/rmems/agoge-forger/blob/main/.github/workflows/pr_quality_gate.yml), [.deepsource.toml:1-10](https://github.com/rmems/agoge-forger/blob/main/.deepsource.toml)
 
 ### Infrastructure Integration Map
+
+> **Historical:** the IaC entities below were removed (no `infra/` directory at
+> tip). Kept for provenance.
 
 This diagram bridges the high-level cloud concepts to the specific file entities that manage them within the repository.
 
@@ -96,7 +93,7 @@ graph LR
         "CI_Validation" --> WORKFLOWS[".github/workflows/"]
     end
 ```
-**Sources:** [infra/README.md:1-7](https://github.com/rmems/agoge-forger/blob/main/infra/README.md), [infra/terraform/README.md:1-8](https://github.com/rmems/agoge-forger/blob/main/infra/terraform/README.md)
+**Sources:** [.github/workflows/pr_quality_gate.yml:35-46](https://github.com/rmems/agoge-forger/blob/main/.github/workflows/pr_quality_gate.yml), [.deepsource.toml:1-10](https://github.com/rmems/agoge-forger/blob/main/.deepsource.toml)
 
 ---
 
@@ -106,7 +103,7 @@ graph LR
 
 ---
 
-*Last updated: 2026-07-30*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7c145871` (main @ 0.1.0)*
+*Last updated: 2026-09-16*
+*Updated by: KAI (Muse) — wiki refresh 2026-09-16*
+*Package tip reference: `e126142` (main @ 0.1.0)*
 *DeepWiki commit: `cc020b8b` · generated 2026-07-29T06:07:27.878146*

@@ -132,7 +132,7 @@ For details on the merging process and GGUF export stubs, see [Adapter Merging &
 
 ---
 
-*Last updated: 2026-07-30*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7c145871` (main @ 0.1.0)*
+*Last updated: 2026-09-16*
+*Updated by: KAI (Muse) — wiki refresh 2026-09-16*
+*Package tip reference: `e126142` (main @ 0.1.0)*
 *DeepWiki commit: `cc020b8b` · generated 2026-07-29T06:07:27.878146*

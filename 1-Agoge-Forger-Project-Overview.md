@@ -17,7 +17,14 @@ The following files were used as context for generating this wiki page:
 
 
 
-Agoge Forger is a modern model-training forge named after the ancient Spartan training system. It is designed to be local-first, GPU-aware, and cloud-capable, specializing in efficient fine-tuning, adapter training (LoRA/QLoRA), and quantization experiments [README.md:1-4](https://github.com/rmems/agoge-forger/blob/main/README.md). The system prioritizes PyTorch as its primary engine while providing experimental paths for JAX and Rust-based tooling [README.md:7-9](https://github.com/rmems/agoge-forger/blob/main/README.md).
+Agoge Forger is a Python/PyTorch training, evaluation, and release project for reproducible SFT, evaluation, checkpoints, experiment manifests, and Hugging Face model releases [README.md:1-4](https://github.com/rmems/agoge-forger/blob/main/README.md), [AGENTS.md:3](https://github.com/rmems/agoge-forger/blob/main/AGENTS.md).
+
+> **Scope change (2026-09-02, #113):** Agoge was **narrowed to the PyTorch
+> core**. The Julia lanes and `rust-tools/` were removed (including the
+> Julia/Rust smoke-test workflows); the `cuda/` directory is now a stub that
+> points at `rmems/blackwell-kernel-lab` (#139). Pages documenting the removed
+> lanes are marked historical. Cloud-capable Terraform scaffolds were removed
+> with the same narrowing.
 
 ## Philosophy & Core Principles
 
@@ -31,16 +38,15 @@ Sources: [README.md:5-12](https://github.com/rmems/agoge-forger/blob/main/README
 
 ## Repository Layout
 
-The repository is organized to support a multi-language ecosystem (Python, Rust, C++/CUDA) and infrastructure-as-code.
+The repository is the **Python/PyTorch core** of the forge (post-#113).
 
 | Directory | Purpose |
 | :--- | :--- |
-| `src/agoge_forger/` | Core Python source code including CLI, trainers, and config logic. |
+| `src/agoge_forger/` | Python source: CLI (`_cli_*` modules grouped by responsibility), trainers, eval, export, serving, run status, split/frozen-split contracts. |
 | `configs/` | Pydantic-validated YAML configuration files for different hardware and models. |
-| `rust-tools/` | High-performance utilities for JSONL validation and GGUF inspection [README.md:9](https://github.com/rmems/agoge-forger/blob/main/README.md). |
-| `cuda/` | Custom C++/CUDA extensions and kernel experimentation. |
-| `infra/` | Terraform scaffolds for AWS, Azure, DigitalOcean, and IBM Cloud [README.md:72-73](https://github.com/rmems/agoge-forger/blob/main/README.md). |
-| `tests/` | Comprehensive test suite for configuration, datasets, and training logic. |
+| `cuda/` | **Stub** — agoge-forger owns no first-party CUDA tree; custom kernels and GPU measurement live in `rmems/blackwell-kernel-lab` (#139). |
+| `docs/` | Operator docs: artifact contracts, vLLM compatibility matrix, RTX 5080 training notes, frozen-split contracts. |
+| `tests/` | Test suite for configuration, datasets, training logic, contracts. |
 
 Sources: [README.md:72-73](https://github.com/rmems/agoge-forger/blob/main/README.md), [pyproject.toml:29-36](https://github.com/rmems/agoge-forger/blob/main/pyproject.toml)
 
@@ -154,7 +160,7 @@ Details on the C++/CUDA extension loader, Rust workspace utilities (e.g., `agoge
 
 ---
 
-*Last updated: 2026-07-30*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7c145871` (main @ 0.1.0)*
+*Last updated: 2026-09-16*
+*Updated by: KAI (Muse) — wiki refresh 2026-09-16*
+*Package tip reference: `e126142` (main @ 0.1.0)*
 *DeepWiki commit: `cc020b8b` · generated 2026-07-29T06:07:27.878146*

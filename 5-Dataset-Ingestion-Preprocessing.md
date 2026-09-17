@@ -98,6 +98,31 @@ For details on executing these checks via the CLI and interpreting the output, s
 ## Related Components
 
 *   **Training Entry Point:** The `load_jsonl_dataset` function is a primary dependency for the SFT training loop, ensuring data is prepared as a generator for `Dataset.from_generator` [src/agoge_forger/datasets.py:47-62](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py).
+
+## Frozen Splits & Paired Evaluation (#123)
+
+For reproducible evaluation, agoge **freezes source-level task identity before
+any model-specific rendering or tokenization**. The authoritative runtime schema
+is `SplitManifest` in `agoge_forger.split_contract`, version
+`agoge.split-manifest.v1`
+[docs/frozen_split_and_eval_contracts.md:1-6](https://github.com/rmems/agoge-forger/blob/main/docs/frozen_split_and_eval_contracts.md).
+
+*   **Curated sources**: every source record must carry `canonical_id`,
+    `lineage_id`, and pre-rendered `text` (exact model-independent content).
+    New frozen sources *reject* `messages` and `instruction`/`output` rows —
+    downstream tokenizer templates and serializers render them differently —
+    so canonical identity and split membership stay independent of model,
+    tokenizer, and serializer [docs/frozen_split_and_eval_contracts.md:14-24](https://github.com/rmems/agoge-forger/blob/main/docs/frozen_split_and_eval_contracts.md).
+*   **CLI**: `agoge freeze-split` materializes one frozen snapshot
+    (added #123, 2026-09-05) and `agoge held-out-eval` runs the paired
+    base-vs-SFT canary against it (added #140, 2026-09-11).
+
+## Consumer Contract Gate (#151)
+
+`agoge consumer-contract` parses sample derivatives through the current dataset
+parser **without training** — a parser gate for operation-prometheus consumers
+that proves the consumer contract holds for artifacts operation-prometheus will
+ingest (added #151, 2026-09-12) [src/agoge_forger/_cli_consumer.py](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/_cli_consumer.py).
 *   **Path Resolution:** Uses `resolve_existing_path` from `path_safety.py` to ensure dataset files exist before attempting to stream [src/agoge_forger/datasets.py:8](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py), [src/agoge_forger/datasets.py:48](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py).
 *   **Tokenizer Integration:** Statistics generation relies on `load_base_model` from the `models.load` module to fetch the correct tokenizer for length calculations [src/agoge_forger/datasets.py:66-69](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py).
 
@@ -105,7 +130,7 @@ Sources: [src/agoge_forger/datasets.py:8](https://github.com/rmems/agoge-forger/
 
 ---
 
-*Last updated: 2026-07-30*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7c145871` (main @ 0.1.0)*
+*Last updated: 2026-09-16*
+*Updated by: KAI (Muse) — wiki refresh 2026-09-16*
+*Package tip reference: `e126142` (main @ 0.1.0)*
 *DeepWiki commit: `cc020b8b` · generated 2026-07-29T06:07:27.878146*

@@ -1,11 +1,12 @@
 # Agoge Forger
 
-Local-first, GPU-aware model-training forge: fine-tuning, LoRA/QLoRA adapters, quantization, CUDA/Rust/JAX experiment paths.
+Local-first, GPU-aware model-training forge: reproducible SFT, LoRA/QLoRA adapters, evaluation, checkpoints, and vLLM-compatible export — Python/PyTorch core (the Julia and Rust lanes were removed in #113).
 
 | | |
 |--|--|
 | **Version** | 0.1.0 |
-| **Tip (main)** | `7c145871` |
+| **Tip (main)** | `e126142` |
+| **Refreshed** | 2026-09-16 (by KAI / Muse) |
 | **DeepWiki (source)** | commit `cc020b8b` · 2026-07-29T06:07:27.878146 |
 | **License** | See [repo](https://github.com/rmems/agoge-forger) |
 | **Repo** | https://github.com/rmems/agoge-forger |
@@ -77,13 +78,13 @@ Full guide: [Getting Started & Quickstart](1.1-Getting-Started-Quickstart).
 
 ### [Optional Backends & Extensions](8-Optional-Backends-Extensions)
 
-- [CUDA Extensions](8.1-CUDA-Extensions)
-- [Rust Tools](8.2-Rust-Tools)
-- [JAX Backend & Future Integrations](8.3-JAX-Backend-Future-Integrations)
+- [CUDA Extensions](8.1-CUDA-Extensions) — now a stub pointing at blackwell-kernel-lab
+- [Rust Tools](8.2-Rust-Tools) — historical (removed in #113)
+- [JAX Backend & Future Integrations](8.3-JAX-Backend-Future-Integrations) — historical (removed in #113)
 
 ### [Infrastructure & CI/CD](9-Infrastructure-CICD)
 
-- [Cloud Infrastructure (Terraform)](9.1-Cloud-Infrastructure-Terraform)
+- [Cloud Infrastructure (Terraform)](9.1-Cloud-Infrastructure-Terraform) — historical (no Terraform tree in repo)
 - [GitHub Actions Workflows](9.2-GitHub-Actions-Workflows)
 
 ### [Testing](10-Testing)
@@ -96,12 +97,12 @@ Full guide: [Getting Started & Quickstart](1.1-Getting-Started-Quickstart).
 
 ## Sources
 
-- Package source of truth: https://github.com/rmems/agoge-forger @ `7c145871`
+- Package source of truth: https://github.com/rmems/agoge-forger @ `e126142`
 - Devin DeepWiki export: `rmems/agoge-forger` branch `main`, generated `2026-07-29T06:07:27.878146` from `cc020b8b`
 - Conventions: project `llm-wiki-skill` (GitHub flat pages) + `SCHEMA.md`
 
 ---
 
-*Last updated: 2026-07-30*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7c145871` (main @ 0.1.0)*
+*Last updated: 2026-09-16*
+*Updated by: KAI (Muse) — wiki refresh 2026-09-16*
+*Package tip reference: `e126142` (main @ 0.1.0)*

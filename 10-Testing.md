@@ -145,7 +145,7 @@ graph LR
 
 ## Running Tests
 
-Tests are executed via `pytest`. The environment should be configured using the `dev` dependency group. In GitHub Actions, the `python-tests` job installs dependencies via `uv pip install -e ".[dev]"` before running `pytest tests/` [/.github/workflows/security_scan.yml:41-44](https://github.com/rmems/agoge-forger/blob/main//.github/workflows/security_scan.yml).
+Tests are executed via `pytest`. The environment should be configured using the `dev` dependency group. In GitHub Actions, the PR quality gate installs dependencies via `uv pip install -e ".[dev]"` before running `pytest tests/` [.github/workflows/pr_quality_gate.yml:44-45](https://github.com/rmems/agoge-forger/blob/main/.github/workflows/pr_quality_gate.yml).
 
 | Command | Purpose |
 | :--- | :--- |
@@ -153,14 +153,15 @@ Tests are executed via `pytest`. The environment should be configured using the 
 | `pytest tests/test_config.py` | Run configuration-specific tests. |
 | `pytest tests/test_checkpoints.py` | Run checkpoint resolution and validation tests. |
 | `pytest tests/test_chat_completions_provider.py` | Run inference provider integration tests. |
-| `cargo test --manifest-path rust-tools/Cargo.toml` | Run Rust-based validation tests. |
-| `make cuda-test` | Run tests for optional CUDA extensions (if compiled). |
+| `pytest tests/test_trainer_trl_api.py` | Verify TRL 1.x `SFTConfig` + completion-only masking with a local tiny model (one bounded CPU step, no Hub downloads). |
 
-**Sources:** [tests/test_config.py:3-16](https://github.com/rmems/agoge-forger/blob/main/tests/test_config.py), [tests/test_chat_completions_provider.py:16-48](https://github.com/rmems/agoge-forger/blob/main/tests/test_chat_completions_provider.py), [/.github/workflows/security_scan.yml:41-44](https://github.com/rmems/agoge-forger/blob/main//.github/workflows/security_scan.yml), [/.github/workflows/security_scan.yml:62-67](https://github.com/rmems/agoge-forger/blob/main//.github/workflows/security_scan.yml)
+> Removed 2026-09-02 (#113): the Rust (`rust-tools/`) and Julia test lanes are gone.
+
+**Sources:** [tests/test_config.py:3-16](https://github.com/rmems/agoge-forger/blob/main/tests/test_config.py), [tests/test_chat_completions_provider.py:16-48](https://github.com/rmems/agoge-forger/blob/main/tests/test_chat_completions_provider.py), [tests/test_trainer_trl_api.py](https://github.com/rmems/agoge-forger/blob/main/tests/test_trainer_trl_api.py), [.github/workflows/pr_quality_gate.yml:44-45](https://github.com/rmems/agoge-forger/blob/main/.github/workflows/pr_quality_gate.yml)
 
 ---
 
-*Last updated: 2026-07-30*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `7c145871` (main @ 0.1.0)*
+*Last updated: 2026-09-16*
+*Updated by: KAI (Muse) — wiki refresh 2026-09-16*
+*Package tip reference: `e126142` (main @ 0.1.0)*
 *DeepWiki commit: `cc020b8b` · generated 2026-07-29T06:07:27.878146*
