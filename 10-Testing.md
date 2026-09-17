@@ -7,7 +7,7 @@
 
 The following files were used as context for generating this wiki page:
 
-- [.github/workflows/security_scan.yml](https://github.com/rmems/agoge-forger/blob/main/github/workflows/security_scan.yml)
+- [tests/](https://github.com/rmems/agoge-forger/blob/main/tests/)
 
 </details>
 
