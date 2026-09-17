@@ -1,6 +1,6 @@
 # Overview
 
-This wiki is mirrored primarily from **Devin DeepWiki** and oriented with **llm-wiki-skill** conventions.
+This wiki is maintained for `agoge-forger` (Python/PyTorch core) and refreshed 2026-09-16.
 
 - Hub: [Home](Home)
 - Start: [Getting Started & Quickstart](1.1-Getting-Started-Quickstart)

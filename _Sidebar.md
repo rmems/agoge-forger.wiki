@@ -40,5 +40,4 @@
 - [Glossary](11-Glossary)
 
 ---
-*DeepWiki `cc020b8b`*
 *tip `e126142`*

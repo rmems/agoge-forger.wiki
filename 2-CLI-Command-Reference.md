@@ -1,4 +1,3 @@
-<!-- DeepWiki source=rmems/agoge-forger branch=main locale=en commit=cc020b8b generated_at=2026-07-29T06:07:27.878146 -->
 
 # CLI & Command Reference
 
@@ -134,11 +133,11 @@ Every command supports the `--help` flag, which provides specific information ab
 **Common Parameters**
 | Parameter | CLI Flag | Purpose |
 | :--- | :--- | :--- |
-| Model ID | `--model-id` | Hugging Face Hub ID or local path [src/agoge_forger/cli.py:46](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/cli.py) |
+| Model ID | `--model-id` | Hugging Face Hub ID or local path [src/agoge_forger/_cli_env.py:28](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/_cli_env.py) |
 | Config Path | `--config` | Path to a `.yaml` file for training [src/agoge_forger/_cli_train.py:24-32](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/_cli_train.py) |
-| Trust Remote Code | `--trust-remote-code` | Boolean to allow custom model code [src/agoge_forger/cli.py:47](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/cli.py) |
-| Adapter Path | `--adapter-path` | Path to a saved PEFT adapter directory [src/agoge_forger/cli.py:89](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/cli.py) |
-| Allow Unsafe | `--allow-unsafe-serialization` | Bypass `.safetensors` enforcement [src/agoge_forger/cli.py:91](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/cli.py) |
+| Trust Remote Code | `--trust-remote-code` | Boolean to allow custom model code [src/agoge_forger/_cli_env.py:29](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/_cli_env.py) |
+| Adapter Path | `--adapter-path` | Path to a saved PEFT adapter directory [src/agoge_forger/_cli_export.py:24](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/_cli_export.py) |
+| Allow Unsafe | `--allow-unsafe-serialization` | Bypass `.safetensors` enforcement [src/agoge_forger/_cli_export.py:26](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/_cli_export.py) |
 
 Sources: [src/agoge_forger/cli.py:1-40](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/cli.py)
 
@@ -147,4 +146,3 @@ Sources: [src/agoge_forger/cli.py:1-40](https://github.com/rmems/agoge-forger/bl
 *Last updated: 2026-09-16*
 *Updated by: KAI (Muse) — wiki refresh 2026-09-16*
 *Package tip reference: `e126142` (main @ 0.1.0)*
-*DeepWiki commit: `cc020b8b` · generated 2026-07-29T06:07:27.878146*

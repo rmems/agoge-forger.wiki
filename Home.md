@@ -7,7 +7,6 @@ Local-first, GPU-aware model-training forge: reproducible SFT, LoRA/QLoRA adapte
 | **Version** | 0.1.0 |
 | **Tip (main)** | `e126142` |
 | **Refreshed** | 2026-09-16 (by KAI / Muse) |
-| **DeepWiki (source)** | commit `cc020b8b` · 2026-07-29T06:07:27.878146 |
 | **License** | See [repo](https://github.com/rmems/agoge-forger) |
 | **Repo** | https://github.com/rmems/agoge-forger |
 | **Live wiki** | https://github.com/rmems/agoge-forger/wiki |
@@ -17,12 +16,12 @@ Local-first, GPU-aware model-training forge: reproducible SFT, LoRA/QLoRA adapte
 | Page | Description |
 |------|-------------|
 | [Overview](Overview) | Short hub map of this wiki |
-| [Agoge Forger — Project Overview](1-Agoge-Forger-Project-Overview) | DeepWiki §1 |
-| [Getting Started & Quickstart](1.1-Getting-Started-Quickstart) | DeepWiki §1.1 |
-| [CLI & Command Reference](2-CLI-Command-Reference) | DeepWiki §2 |
-| [Configuration System](3-Configuration-System) | DeepWiki §3 |
-| [Training Pipeline](4-Training-Pipeline) | DeepWiki §4 |
-| [Glossary](11-Glossary) | DeepWiki §11 |
+| [Agoge Forger — Project Overview](1-Agoge-Forger-Project-Overview) | Project overview |
+| [Getting Started & Quickstart](1.1-Getting-Started-Quickstart) | Setup & quickstart |
+| [CLI & Command Reference](2-CLI-Command-Reference) | CLI reference |
+| [Configuration System](3-Configuration-System) | Config system |
+| [Training Pipeline](4-Training-Pipeline) | Training pipeline |
+| [Glossary](11-Glossary) | Glossary |
 
 ## Quick start
 
@@ -98,7 +97,6 @@ Full guide: [Getting Started & Quickstart](1.1-Getting-Started-Quickstart).
 ## Sources
 
 - Package source of truth: https://github.com/rmems/agoge-forger @ `e126142`
-- Devin DeepWiki export: `rmems/agoge-forger` branch `main`, generated `2026-07-29T06:07:27.878146` from `cc020b8b`
 - Conventions: project `llm-wiki-skill` (GitHub flat pages) + `SCHEMA.md`
 
 ---

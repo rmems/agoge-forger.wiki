@@ -1,4 +1,3 @@
-<!-- DeepWiki source=rmems/agoge-forger branch=main locale=en commit=cc020b8b generated_at=2026-07-29T06:07:27.878146 -->
 
 # Agoge Forger — Project Overview
 
@@ -141,7 +140,7 @@ For deeper technical details on specific subsystems, refer to the following chil
 Step-by-step guide for setting up the environment using `make setup`, validating hardware with `agoge check-torch`, and executing the initial smoke tests [README.md:13-40](https://github.com/rmems/agoge-forger/blob/main/README.md).
 
 ### [Project Configuration & Dependencies](1.2-Project-Configuration-Dependencies)
-Explains the `pyproject.toml` structure, including optional dependency groups for `jax`, `dev`, and `cuda`, and the project's dependency management strategy using `uv` or `pip` [pyproject.toml:1-33](https://github.com/rmems/agoge-forger/blob/main/pyproject.toml).
+Explains the `pyproject.toml` structure, including the `dev` optional dependency group (the `jax`, `cuda`, and `infra` extras were removed 2026-09-02, #113) and the project's dependency management strategy using `uv` or `pip` [pyproject.toml:1-33](https://github.com/rmems/agoge-forger/blob/main/pyproject.toml).
 
 ### [3. Configuration System](#)
 Details the Pydantic-based schema (`ExperimentConfig`) and the YAML loading pipeline that prevents "hallucinated" configurations by validating `target_modules` against model graphs [README.md:81-82](https://github.com/rmems/agoge-forger/blob/main/README.md).
@@ -163,4 +162,3 @@ Details on the C++/CUDA extension loader, Rust workspace utilities (e.g., `agoge
 *Last updated: 2026-09-16*
 *Updated by: KAI (Muse) — wiki refresh 2026-09-16*
 *Package tip reference: `e126142` (main @ 0.1.0)*
-*DeepWiki commit: `cc020b8b` · generated 2026-07-29T06:07:27.878146*
