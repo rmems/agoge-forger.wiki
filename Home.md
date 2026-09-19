@@ -1,5 +1,7 @@
 # Agoge Forger
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/agoge-forger?branch=main)
+
 Local-first, GPU-aware model-training forge: reproducible SFT, LoRA/QLoRA adapters, evaluation, checkpoints, and vLLM-compatible export — Python/PyTorch core (the Julia and Rust lanes were removed in #113).
 
 | | |
