@@ -37,7 +37,12 @@
 - [Testing](10-Testing)
   - [Unit Tests: Core Subsystems](10.1-Unit-Tests-Core-Subsystems)
   - [Unit Tests: Provider & Inference](10.2-Unit-Tests-Provider-Inference)
+- [Reproducibility Bundles](12-Reproducibility-Bundles)
+- [Telemetry & CUDA Profile Windows](13-Telemetry-CUDA-Profile-Windows)
+- [Mixture Composer](14-Mixture-Composer)
+- [Checkpoint Fault Injection](15-Checkpoint-Fault-Injection)
+- [G0 Eval & Experiment Reports](16-G0-Eval-and-Experiment-Reports)
 - [Glossary](11-Glossary)
 
 ---
-*tip `e126142`*
+*tip `6a057f2` · refreshed 2026-10-14 by Wiki Keeper (Grok Bot)*

@@ -16,7 +16,7 @@ The following files were used as context for generating this wiki page:
 The `agoge-forger` project automates validation of its Python/PyTorch core with
 GitHub Actions: contract gates (`config_contract_gate.yml`,
 `consumer_contract.yml`), the PR quality gate (`pr_quality_gate.yml`: ruff,
-mypy, pytest), the Python smoke test, and static analysis via **DeepSource**
+mypy, pytest), the Python smoke test, Qodana (`qodana_code_quality.yml`, Python Community linter), and static analysis via **DeepSource**
 (Python + secrets analyzers, `.deepsource.toml`). For details, see
 [GitHub Actions Workflows](9.2-GitHub-Actions-Workflows).
 
@@ -102,6 +102,4 @@ graph LR
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: KAI (Muse) — wiki refresh 2026-09-16*
-*Package tip reference: `e126142` (main @ 0.1.0)*
+*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`6a057f2`](https://github.com/rmems/agoge-forger/commit/6a057f28d357e3aba329add2cadb15ace3291319) (package `0.1.0`, Python `>=3.14`, through PR #178).*

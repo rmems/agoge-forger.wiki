@@ -144,7 +144,7 @@ graph LR
 
 ## Running Tests
 
-Tests are executed via `pytest`. The environment should be configured using the `dev` dependency group. In GitHub Actions, the PR quality gate installs dependencies via `uv pip install -e ".[dev]"` before running `pytest tests/` [.github/workflows/pr_quality_gate.yml:44-45](https://github.com/rmems/agoge-forger/blob/main/.github/workflows/pr_quality_gate.yml).
+Tests are executed via `pytest`. The environment should be configured using the `dev` dependency group. In GitHub Actions, the PR quality gate installs dependencies via `uv sync --python 3.14 --frozen --extra dev` after `uv lock --check --python 3.14` (PR #177) before running `pytest tests/` [.github/workflows/pr_quality_gate.yml:44-45](https://github.com/rmems/agoge-forger/blob/main/.github/workflows/pr_quality_gate.yml).
 
 | Command | Purpose |
 | :--- | :--- |
@@ -160,6 +160,4 @@ Tests are executed via `pytest`. The environment should be configured using the 
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: KAI (Muse) — wiki refresh 2026-09-16*
-*Package tip reference: `e126142` (main @ 0.1.0)*
+*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`6a057f2`](https://github.com/rmems/agoge-forger/commit/6a057f28d357e3aba329add2cadb15ace3291319) (package `0.1.0`, Python `>=3.14`, through PR #178).*

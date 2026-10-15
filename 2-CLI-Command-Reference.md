@@ -28,9 +28,10 @@ responsibility**, each decorating the shared `app` in
 | `_cli_env.py` | `check-torch`, `inspect-model`, `model-metadata`, `inspect-lora-targets`, `inspect-safetensors` |
 | `_cli_train.py` | `train-qlora`, `train-lora` |
 | `_cli_export.py` | `smoke-eval`, `merge-adapter`, `export-final-model` |
-| `_cli_eval.py` | `held-out-eval` |
+| `_cli_eval.py` | `g0-held-out-eval`, `held-out-eval` |
+| `_cli_release.py` | `verify-bundle` |
 | `_cli_runs.py` | `run-status`, `cleanup-run` |
-| `_cli_data.py` | `dataset-stats`, `freeze-split` |
+| `_cli_data.py` | `dataset-stats`, `freeze-split`, `compose-mixture` |
 | `_cli_consumer.py` | `consumer-contract` |
 | `_cli_serving.py` | `serve-vllm`, `smoke-vllm` |
 
@@ -55,11 +56,13 @@ For details, see [Model Inspection Commands](2.2-Model-Inspection-Commands).
 
 #### Training, Evaluation & Artifacts
 The core workflow commands for executing SFT (Supervised Fine-Tuning) and managing the resulting adapters.
-*   `agoge train-qlora` / `train-lora`: Executes the training pipeline based on a YAML config.
+*   `agoge train-qlora` / `train-lora`: Executes the training pipeline based on a YAML config. Both accept `--run-id` and an opt-in `--profile-window` (e.g. `train:1-2`) for bounded torch.profiler windows (#147); see [Telemetry & CUDA Profile Windows](13-Telemetry-CUDA-Profile-Windows).
 *   `agoge smoke-eval`: Runs a standardized inference test on a trained adapter, enforcing safety checks.
 *   `agoge merge-adapter`: Fuses a PEFT adapter back into the base model weights.
 *   `agoge export-final-model`: Exports a merged model from the latest valid checkpoint or adapter.
+*   `agoge g0-held-out-eval`: Base-only generation on the frozen held-out split **before** SFT exists, under a pre-registered experiment contract (#154). See [G0 Eval & Experiment Reports](16-G0-Eval-and-Experiment-Reports).
 *   `agoge held-out-eval`: Executable base-vs-SFT canary harness against a frozen held-out split (#140).
+*   `agoge verify-bundle`: Offline verification of a reproducibility bundle; `--format json|table`, exit 0 only on `pass` (#148). See [Reproducibility Bundles](12-Reproducibility-Bundles).
 *   `agoge run-status`: Reports resume/export readiness for a training run directory (#96).
 *   `agoge cleanup-run`: Reclaims space from post-export checkpoint artifacts (#124).
 
@@ -68,6 +71,7 @@ For details, see [Training, Evaluation & Export Commands](2.3-Training-Evaluatio
 #### Data & Consumer Contracts
 *   `agoge dataset-stats`: Analyzes token distributions in a JSONL dataset.
 *   `agoge freeze-split`: Materializes a frozen, reproducible train/eval split with a paired evaluation contract (#123).
+*   `agoge compose-mixture`: Composes frozen splits under an exact accepted-token budget into a new immutable mixture snapshot (#150). See [Mixture Composer](14-Mixture-Composer).
 *   `agoge consumer-contract`: Parses sample derivatives through the current dataset parser *without training* — a parser gate for operation-prometheus consumers (#151).
 
 For details, see the [Dataset](5-Dataset-Ingestion-Preprocessing) and [Artifacts](6-Artifacts-Safety-Run-Manifests) sections.
@@ -79,8 +83,8 @@ For details, see the [Dataset](5-Dataset-Ingestion-Preprocessing) and [Artifacts
 ### Command Structure & Entry Point
 
 The shared `typer.Typer` instance lives in `src/agoge_forger/_cli_app.py`;
-`cli.py` is a thin registration file importing the eight `_cli_*` modules
-(#130) [src/agoge_forger/cli.py:1-40](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/cli.py),
+`cli.py` is a thin registration file importing the nine `_cli_*` modules
+(#130; `_cli_release` added in #148) [src/agoge_forger/cli.py:1-40](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/cli.py),
 [src/agoge_forger/_cli_app.py:1-30](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/_cli_app.py).
 A common failure boundary (`exit_on_error`) turns filesystem/path errors into
 exit 1 with a logged message rather than a raw traceback
@@ -143,6 +147,4 @@ Sources: [src/agoge_forger/cli.py:1-40](https://github.com/rmems/agoge-forger/bl
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: KAI (Muse) — wiki refresh 2026-09-16*
-*Package tip reference: `e126142` (main @ 0.1.0)*
+*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`6a057f2`](https://github.com/rmems/agoge-forger/commit/6a057f28d357e3aba329add2cadb15ace3291319) (package `0.1.0`, Python `>=3.14`, through PR #178).*

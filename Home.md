@@ -1,3 +1,5 @@
+![agoge-forger banner](images/banner.jpg)
+
 # Agoge Forger
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/agoge-forger?branch=main)
@@ -7,8 +9,9 @@ Local-first, GPU-aware model-training forge: reproducible SFT, LoRA/QLoRA adapte
 | | |
 |--|--|
 | **Version** | 0.1.0 |
-| **Tip (main)** | `e126142` |
-| **Refreshed** | 2026-09-16 (by KAI / Muse) |
+| **Python** | `>=3.14` (install: `uv sync --python 3.14 --frozen --extra dev`) |
+| **Tip (main)** | [`6a057f2`](https://github.com/rmems/agoge-forger/commit/6a057f28d357e3aba329add2cadb15ace3291319) (through PR #178) |
+| **Refreshed** | 2026-10-14 (by Wiki Keeper (Grok Bot)) |
 | **License** | See [repo](https://github.com/rmems/agoge-forger) |
 | **Repo** | https://github.com/rmems/agoge-forger |
 | **Live wiki** | https://github.com/rmems/agoge-forger/wiki |
@@ -23,6 +26,7 @@ Local-first, GPU-aware model-training forge: reproducible SFT, LoRA/QLoRA adapte
 | [CLI & Command Reference](2-CLI-Command-Reference) | CLI reference |
 | [Configuration System](3-Configuration-System) | Config system |
 | [Training Pipeline](4-Training-Pipeline) | Training pipeline |
+| [G0 Eval & Experiment Reports](16-G0-Eval-and-Experiment-Reports) | Granite 4.1 G0/G1 results |
 | [Glossary](11-Glossary) | Glossary |
 
 ## Quick start
@@ -93,16 +97,22 @@ Full guide: [Getting Started & Quickstart](1.1-Getting-Started-Quickstart).
 - [Unit Tests: Core Subsystems](10.1-Unit-Tests-Core-Subsystems)
 - [Unit Tests: Provider & Inference](10.2-Unit-Tests-Provider-Inference)
 
+### Reproducibility, telemetry & experiments (new 2026-10)
+
+- [Reproducibility Bundles](12-Reproducibility-Bundles) — `agoge verify-bundle` (#148)
+- [Telemetry & CUDA Profile Windows](13-Telemetry-CUDA-Profile-Windows) — run-id markers, bounded torch.profiler windows (#147)
+- [Mixture Composer](14-Mixture-Composer) — `agoge compose-mixture` (#150)
+- [Checkpoint Fault Injection](15-Checkpoint-Fault-Injection) — test-only resume fault harness (#149)
+- [G0 Eval & Experiment Reports](16-G0-Eval-and-Experiment-Reports) — `agoge g0-held-out-eval`, Granite 4.1 G0/G1 results (#154)
+
 ### [Glossary](11-Glossary)
 
 
 ## Sources
 
-- Package source of truth: https://github.com/rmems/agoge-forger @ `e126142`
+- Package source of truth: https://github.com/rmems/agoge-forger @ `6a057f2`
 - Conventions: project `llm-wiki-skill` (GitHub flat pages) + `SCHEMA.md`
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: KAI (Muse) — wiki refresh 2026-09-16*
-*Package tip reference: `e126142` (main @ 0.1.0)*
+*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`6a057f2`](https://github.com/rmems/agoge-forger/commit/6a057f28d357e3aba329add2cadb15ace3291319) (package `0.1.0`, Python `>=3.14`, through PR #178).*
