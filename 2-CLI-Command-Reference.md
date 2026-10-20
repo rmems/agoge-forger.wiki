@@ -12,7 +12,7 @@ The following files were used as context for generating this wiki page:
 
 
 
-The `agoge` command-line interface (CLI) is the primary entry point for interacting with the Agoge Forger toolkit. Built using the `typer` library, it provides a unified interface for environment validation, model inspection, fine-tuning execution, evaluation, serving, and run lifecycle management. Console script: `agoge = "agoge_forger.cli:app"` [pyproject.toml:35-36](https://github.com/rmems/agoge-forger/blob/main/pyproject.toml).
+The `agoge` command-line interface (CLI) is the primary entry point for interacting with the Agoge Forger toolkit. Built using the `typer` library, it provides a unified interface for environment validation, model inspection, fine-tuning execution, evaluation, export, and run lifecycle management. Console script: `agoge = "agoge_forger.cli:app"` [pyproject.toml:35-36](https://github.com/rmems/agoge-forger/blob/main/pyproject.toml).
 
 ### Command layout (post-#130)
 
@@ -33,7 +33,6 @@ responsibility**, each decorating the shared `app` in
 | `_cli_runs.py` | `run-status`, `cleanup-run` |
 | `_cli_data.py` | `dataset-stats`, `freeze-split`, `compose-mixture` |
 | `_cli_consumer.py` | `consumer-contract` |
-| `_cli_serving.py` | `serve-vllm`, `smoke-vllm` |
 
 #### System & Backend Validation
 These commands verify that the local environment is correctly configured for deep learning workloads, specifically checking for GPU availability and backend library integrity.
@@ -69,16 +68,12 @@ The core workflow commands for executing SFT (Supervised Fine-Tuning) and managi
 For details, see [Training, Evaluation & Export Commands](2.3-Training-Evaluation-Export-Commands).
 
 #### Data & Consumer Contracts
-*   `agoge dataset-stats`: Analyzes token distributions in a JSONL dataset.
+*   `agoge dataset-stats`: Analyzes token distributions in a JSONL dataset using only the model's tokenizer (`--revision` pins the tokenizer download, #174).
 *   `agoge freeze-split`: Materializes a frozen, reproducible train/eval split with a paired evaluation contract (#123).
 *   `agoge compose-mixture`: Composes frozen splits under an exact accepted-token budget into a new immutable mixture snapshot (#150). See [Mixture Composer](14-Mixture-Composer).
 *   `agoge consumer-contract`: Parses sample derivatives through the current dataset parser *without training* — a parser gate for operation-prometheus consumers (#151).
 
 For details, see the [Dataset](5-Dataset-Ingestion-Preprocessing) and [Artifacts](6-Artifacts-Safety-Run-Manifests) sections.
-
-#### vLLM Serving
-*   `agoge serve-vllm`: Serves a model (base HF ID, merged safetensors dir, or PEFT adapter + base) through vLLM's OpenAI-compatible server (#73).
-*   `agoge smoke-vllm`: Compatibility smoke test against a running OpenAI-compatible endpoint, backed by the vLLM model-compatibility matrix (#74). See [docs/vllm_model_compatibility.md](https://github.com/rmems/agoge-forger/blob/main/docs/vllm_model_compatibility.md).
 
 ### Command Structure & Entry Point
 
@@ -106,7 +101,6 @@ graph TD
         R["run_status / cleanup_run [_cli_runs]"]
         D["dataset_stats / freeze_split [_cli_data]"]
         C["consumer_contract [_cli_consumer]"]
-        S["serve_vllm / smoke_vllm [_cli_serving]"]
     end
 
     CLI --> E
@@ -147,4 +141,4 @@ Sources: [src/agoge_forger/cli.py:1-40](https://github.com/rmems/agoge-forger/bl
 
 ---
 
-*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`6a057f2`](https://github.com/rmems/agoge-forger/commit/6a057f28d357e3aba329add2cadb15ace3291319) (package `0.1.0`, Python `>=3.14`, through PR #178).*
+*Refreshed 2026-10-20 by Wiki Keeper (Grok Bot) from code at `main` @ [`d2f7e46`](https://github.com/rmems/agoge-forger/commit/d2f7e4651b00d8ff376f7e32cade3c92fd9fb7ee) (package `0.1.0`, Python `>=3.14`, through PRs #173, #174, and #179).*

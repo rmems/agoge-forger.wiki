@@ -41,10 +41,10 @@ The repository is the **Python/PyTorch core** of the forge (post-#113).
 
 | Directory | Purpose |
 | :--- | :--- |
-| `src/agoge_forger/` | Python source: CLI (`_cli_*` modules grouped by responsibility), trainers, eval, export, serving, run status, split/frozen-split contracts. |
+| `src/agoge_forger/` | Python source: CLI (`_cli_*` modules grouped by responsibility), trainers, eval, export, run status, split/frozen-split contracts. |
 | `configs/` | Pydantic-validated YAML configuration files for different hardware and models. |
 | `cuda/` | **Stub** — agoge-forger owns no first-party CUDA tree; custom kernels and GPU measurement live in `rmems/blackwell-kernel-lab` (#139). |
-| `docs/` | Operator docs: artifact contracts, vLLM compatibility matrix, RTX 5080 training notes, frozen-split contracts. |
+| `docs/` | Operator docs: artifact contracts, chat-completions provider, RTX 5080 training notes, frozen-split contracts. |
 | `tests/` | Test suite for configuration, datasets, training logic, contracts. |
 
 Sources: [README.md:72-73](https://github.com/rmems/agoge-forger/blob/main/README.md), [pyproject.toml:29-36](https://github.com/rmems/agoge-forger/blob/main/pyproject.toml)
@@ -152,7 +152,7 @@ Covers the end-to-end SFT pipeline, including preflight VRAM risk estimation, ch
 Technical documentation on the `artifact_index.json` generation, `safetensors` enforcement, and reproducibility manifests containing SHA256 hashes [README.md:83-85](https://github.com/rmems/agoge-forger/blob/main/README.md).
 
 ### [7. Inference Providers](#)
-Documentation for the `ChatCompletionsClient` and `InferenceResult` used for targeting local vLLM and OpenAI-compatible endpoints during evaluation [src/agoge_forger/providers/chat_completions.py:35-64](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/providers/chat_completions.py).
+Documentation for the `ChatCompletionsClient` and `InferenceResult` used for targeting external OpenAI-compatible endpoints that Agoge does not launch or manage (the in-repo vLLM serving path was removed in #179) [src/agoge_forger/providers/chat_completions.py:35-64](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/providers/chat_completions.py).
 
 ### [8. Optional Backends & Extensions](#)
 Details on the C++/CUDA extension loader, Rust workspace utilities (e.g., `agoge-cli` for JSONL validation), and the stubbed JAX backend for future research [README.md:7-9](https://github.com/rmems/agoge-forger/blob/main/README.md).

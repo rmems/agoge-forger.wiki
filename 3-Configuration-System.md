@@ -25,35 +25,35 @@ The following diagram illustrates how a YAML file on disk is transformed into a 
 **Diagram: Configuration Loading Pipeline**
 ```mermaid
 graph TD
-    subgraph "Natural Language Space (YAML)"
-        ["smoke_test.yaml"]
-        ["local_rtx5080_16gb.yaml"]
-        ["gka_hqwen3_reasoner_qlora.yaml"]
+    subgraph "YAML configs (configs/)"
+        CANARY["minicpm5_canary.yaml"]
+        FLAG["granite_4_1_flagship.yaml"]
+        REPAIR["minicpm5_code_repair.yaml.example (copy to .yaml first)"]
     end
 
-    subgraph "Code Entity Space (agoge_forger/config.py)"
-        ["load_config()"]
-        ["ExperimentConfig (Pydantic)"]
-        
-        subgraph "Internal Schema Models"
-            ["TrainingConfig"]
-            ["QuantizationConfig"]
-            ["LoraConfigModel"]
-            ["RuntimeConfig"]
+    subgraph "agoge_forger/config.py"
+        LOAD["load_config()"]
+        EXP["ExperimentConfig (Pydantic)"]
+        subgraph "Nested schema models"
+            TRAIN["TrainingConfig"]
+            QUANT["QuantizationConfig"]
+            LORA["LoraConfigModel"]
+            RT["RuntimeConfig"]
+            TEL["TelemetryConfig"]
         end
     end
 
-    ["smoke_test.yaml"] --> ["load_config()"]
-    ["local_rtx5080_16gb.yaml"] --> ["load_config()"]
-    ["gka_hqwen3_reasoner_qlora.yaml"] --> ["load_config()"]
-    
-    ["load_config()"] --> ["ExperimentConfig (Pydantic)"]
-    ["ExperimentConfig (Pydantic)"] --> ["TrainingConfig"]
-    ["ExperimentConfig (Pydantic)"] --> ["QuantizationConfig"]
-    ["ExperimentConfig (Pydantic)"] --> ["LoraConfigModel"]
-    ["ExperimentConfig (Pydantic)"] --> ["RuntimeConfig"]
+    CANARY --> LOAD
+    FLAG --> LOAD
+    REPAIR --> LOAD
+    LOAD --> EXP
+    EXP --> TRAIN
+    EXP --> QUANT
+    EXP --> LORA
+    EXP --> RT
+    EXP --> TEL
 ```
-**Sources:** [src/agoge_forger/config.py:7-56](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/config.py), [src/agoge_forger/config.py:59-126](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/config.py)
+**Sources:** [src/agoge_forger/config.py:30-108](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/config.py), [src/agoge_forger/config.py:116-180](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/config.py), [configs/](https://github.com/rmems/agoge-forger/tree/main/configs)
 
 ---
 
@@ -84,26 +84,26 @@ The `load_config` function serves as the primary entry point [src/agoge_forger/c
 ```mermaid
 graph LR
     subgraph "YAML Keys"
-        ["model_id"]
-        ["learning_rate"]
-        ["load_in_4bit"]
-        ["save_safetensors"]
-        ["target_modules"]
+        n477cbf["model_id"]
+        ne82121["learning_rate"]
+        nebe53d["load_in_4bit"]
+        n499673["save_safetensors"]
+        n08e64f["target_modules"]
     end
 
     subgraph "Code Entities (config.py)"
-        ["ExperimentConfig.model_id"]
-        ["TrainingConfig.learning_rate"]
-        ["QuantizationConfig.load_in_4bit"]
-        ["RuntimeConfig.save_safetensors"]
-        ["LoraConfigModel.target_modules"]
+        n5e14ca["ExperimentConfig.model_id"]
+        nc92f64["TrainingConfig.learning_rate"]
+        nc2d72b["QuantizationConfig.load_in_4bit"]
+        ne1eb96["RuntimeConfig.save_safetensors"]
+        n058c99["LoraConfigModel.target_modules"]
     end
 
-    ["model_id"] -.-> ["ExperimentConfig.model_id"]
-    ["learning_rate"] -.-> ["TrainingConfig.learning_rate"]
-    ["load_in_4bit"] -.-> ["QuantizationConfig.load_in_4bit"]
-    ["save_safetensors"] -.-> ["RuntimeConfig.save_safetensors"]
-    ["target_modules"] -.-> ["LoraConfigModel.target_modules"]
+    n477cbf["model_id"] -.-> n5e14ca["ExperimentConfig.model_id"]
+    ne82121["learning_rate"] -.-> nc92f64["TrainingConfig.learning_rate"]
+    nebe53d["load_in_4bit"] -.-> nc2d72b["QuantizationConfig.load_in_4bit"]
+    n499673["save_safetensors"] -.-> ne1eb96["RuntimeConfig.save_safetensors"]
+    n08e64f["target_modules"] -.-> n058c99["LoraConfigModel.target_modules"]
 ```
 **Sources:** [src/agoge_forger/config.py:7-42](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/config.py), [src/agoge_forger/config.py:85-126](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/config.py)
 
@@ -124,7 +124,7 @@ For practical examples of how these configurations are applied to real-world mod
 ### Child Pages
 
 *   **[ExperimentConfig Schema](3.1-ExperimentConfig-Schema)**: Deep dive into the Pydantic models: `ExperimentConfig`, `TrainingConfig`, `QuantizationConfig`, `LoraConfigModel`, and `RuntimeConfig`. Documents every field, its default, and its effect on training.
-*   **[Example Configuration Files](3.2-Example-Configuration-Files)**: Annotated walkthrough of the bundled YAML configs: `smoke_test.yaml`, `local_rtx5080_16gb.yaml`, `nemotron_3_nano_4b_qlora.yaml`, and `gka_hqwen3_reasoner_qlora.yaml`.
+*   **[Example Configuration Files](3.2-Example-Configuration-Files)**: Annotated walkthrough of the bundled YAML configs: `minicpm5_canary.yaml`, `granite_4_1_flagship.yaml`, and `minicpm5_code_repair.yaml.example`.
 
 **Sources:** [src/agoge_forger/config.py:1-126](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/config.py), [tests/test_config.py:1-68](https://github.com/rmems/agoge-forger/blob/main/tests/test_config.py)
 

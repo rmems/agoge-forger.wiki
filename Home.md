@@ -4,7 +4,7 @@
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/agoge-forger?branch=main)
 
-Local-first, GPU-aware model-training forge: reproducible SFT, LoRA/QLoRA adapters, evaluation, checkpoints, and vLLM-compatible export — Python/PyTorch core (the Julia and Rust lanes were removed in #113).
+Local-first, GPU-aware model-training forge: reproducible SFT, LoRA/QLoRA adapters, evaluation, checkpoints, and merged safetensors export — Python/PyTorch core (the Julia and Rust lanes were removed in #113).
 
 | | |
 |--|--|
@@ -115,4 +115,4 @@ Full guide: [Getting Started & Quickstart](1.1-Getting-Started-Quickstart).
 
 ---
 
-*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`6a057f2`](https://github.com/rmems/agoge-forger/commit/6a057f28d357e3aba329add2cadb15ace3291319) (package `0.1.0`, Python `>=3.14`, through PR #178).*
+*Refreshed 2026-10-20 by Wiki Keeper (Grok Bot) from code at `main` @ [`d2f7e46`](https://github.com/rmems/agoge-forger/commit/d2f7e4651b00d8ff376f7e32cade3c92fd9fb7ee) (package `0.1.0`, Python `>=3.14`, through PRs #173, #174, and #179).*

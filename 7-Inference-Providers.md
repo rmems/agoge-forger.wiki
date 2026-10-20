@@ -15,7 +15,7 @@ The following files were used as context for generating this wiki page:
 
 
 
-The `agoge-forger` codebase provides a provider-neutral abstraction layer for interacting with Large Language Models via Chat Completions APIs. This system is primarily designed to target local vLLM instances or any OpenAI-compatible endpoint, ensuring that inference logic remains decoupled from specific model hosting implementations.
+The `agoge-forger` codebase provides a provider-neutral abstraction layer for interacting with Large Language Models via Chat Completions APIs. This system targets external OpenAI-compatible endpoints that Agoge does not launch or manage; measured generation and evaluation use Transformers, and the in-repo vLLM serving commands were removed in #179, ensuring that inference logic remains decoupled from specific model hosting implementations.
 
 ### Provider Abstraction Overview
 
@@ -49,7 +49,7 @@ graph TD
     UserPrompt --> Client
     SystemPrompt --> Client
     Config --> Client
-    Client -- "POST /v1/chat/completions" --> RemoteAPI["OpenAI-Compatible API (vLLM)"]
+    Client -- "POST /v1/chat/completions" --> RemoteAPI["External OpenAI-Compatible API"]
     RemoteAPI -- "SSE Chunks / JSON" --> Client
     Client --> Result
     Client --> RawLog
@@ -69,13 +69,13 @@ The provider layer is optimized for research and evaluation workflows, offering 
 
 ### Configuration and Setup
 
-The system is configured using a Pydantic-based schema. A typical setup targets a local vLLM instance.
+The system is configured using a Pydantic-based schema. A typical setup points `base_url` at a separately managed endpoint (default `http://localhost:8000/v1`).
 
 **Provider Configuration Mapping**
 ```mermaid
 graph LR
     subgraph "System Names"
-        Endpoint["vLLM Endpoint"]
+        Endpoint["External Endpoint"]
         ModelID["Model Name"]
         Sec["Security"]
     end

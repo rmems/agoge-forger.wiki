@@ -48,7 +48,7 @@ The process of identifying which internal layers of a model (e.g., `q_proj`, `v_
 A set of heuristic checks performed before model loading to prevent common failure modes like Out-Of-Memory (OOM) errors or disk exhaustion.
 *   **Implementation**: Found in `src/agoge_forger/train/preflight.py` [src/agoge_forger/train/preflight.py:1-190](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/train/preflight.py).
 *   **Risk Heuristics**: Warns if training on $\le$ 16.5GB VRAM without 4-bit quantization or if `max_seq_length` is too high [src/agoge_forger/train/preflight.py:41-56](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/train/preflight.py).
-*   **Disk Pressure**: Monitors output directories and cache roots (HF/Unsloth) to ensure sufficient space for checkpoints [src/agoge_forger/train/preflight.py:70-97](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/train/preflight.py).
+*   **Disk Pressure**: Monitors the output filesystem, the Hugging Face cache, and the run output directory to ensure sufficient space for checkpoints (Unsloth cache dropped in #173) [src/agoge_forger/train/preflight.py:104-120](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/train/preflight.py).
 
 ### Concept to Code Map: Training Pipeline
 The following diagram illustrates how natural language training concepts map to specific classes and functions in the codebase.

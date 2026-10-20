@@ -80,16 +80,16 @@ This diagram bridges the high-level cloud concepts to the specific file entities
 graph LR
     subgraph "Natural_Language_Space"
         direction TB
-        "Provisioning"
-        "Environment_Setup"
-        "CI_Validation"
+        n89c3bc["Provisioning"]
+        n3ece45["Environment_Setup"]
+        nb45bb5["CI_Validation"]
     end
 
     subgraph "Code_Entity_Space"
         direction TB
-        "Provisioning" --> INFRA_DIR["infra/terraform/environments/"]
-        "Environment_Setup" --> MODULES["infra/terraform/modules/"]
-        "CI_Validation" --> WORKFLOWS[".github/workflows/"]
+        n89c3bc["Provisioning"] --> INFRA_DIR["infra/terraform/environments/"]
+        n3ece45["Environment_Setup"] --> MODULES["infra/terraform/modules/"]
+        nb45bb5["CI_Validation"] --> WORKFLOWS[".github/workflows/"]
     end
 ```
 **Sources:** [.github/workflows/pr_quality_gate.yml:35-46](https://github.com/rmems/agoge-forger/blob/main/.github/workflows/pr_quality_gate.yml), [.deepsource.toml:1-10](https://github.com/rmems/agoge-forger/blob/main/.deepsource.toml)
@@ -102,4 +102,4 @@ graph LR
 
 ---
 
-*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`6a057f2`](https://github.com/rmems/agoge-forger/commit/6a057f28d357e3aba329add2cadb15ace3291319) (package `0.1.0`, Python `>=3.14`, through PR #178).*
+*Refreshed 2026-10-20 by Wiki Keeper (Grok Bot) from code at `main` @ [`d2f7e46`](https://github.com/rmems/agoge-forger/commit/d2f7e4651b00d8ff376f7e32cade3c92fd9fb7ee) (package `0.1.0`, Python `>=3.14`, through PRs #173, #174, and #179).*

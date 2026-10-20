@@ -66,13 +66,13 @@ Sources: [src/agoge_forger/datasets.py:11-44](https://github.com/rmems/agoge-for
 
 ## Dataset Diagnostics
 
-Before initiating a training run, it is critical to understand the token distribution of the training data to configure `max_seq_length` correctly. The `dataset_stats()` function provides these insights by loading the model's tokenizer and calculating sequence lengths across the entire dataset [src/agoge_forger/datasets.py:65-83](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py).
+Before initiating a training run, it is critical to understand the token distribution of the training data to configure `max_seq_length` correctly. The `dataset_stats()` function provides these insights by loading only the model's tokenizer (no model weights, since #174) and calculating sequence lengths across the entire dataset [src/agoge_forger/datasets.py:121-159](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py).
 
 **Token Analysis Flow**
 ```mermaid
 graph LR
-    subgraph "agoge_forger.models.load"
-        A["load_base_model()"]
+    subgraph "transformers"
+        A["AutoTokenizer.from_pretrained()"]
     end
 
     subgraph "agoge_forger.datasets"
@@ -86,7 +86,7 @@ graph LR
     B --> D
     D -- "input_ids" --> E["numpy statistics (Max/Mean/Min)"]
 ```
-Sources: [src/agoge_forger/datasets.py:65-83](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py)
+Sources: [src/agoge_forger/datasets.py:121-159](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py)
 
 The diagnostics pipeline reports:
 *   **Total Rows:** Count of valid JSONL entries [src/agoge_forger/datasets.py:79](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py).
@@ -123,7 +123,7 @@ parser **without training** — a parser gate for operation-prometheus consumers
 that proves the consumer contract holds for artifacts operation-prometheus will
 ingest (added #151, 2026-09-12) [src/agoge_forger/_cli_consumer.py](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/_cli_consumer.py).
 *   **Path Resolution:** Uses `resolve_existing_path` from `path_safety.py` to ensure dataset files exist before attempting to stream [src/agoge_forger/datasets.py:8](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py), [src/agoge_forger/datasets.py:48](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py).
-*   **Tokenizer Integration:** Statistics generation relies on `load_base_model` from the `models.load` module to fetch the correct tokenizer for length calculations [src/agoge_forger/datasets.py:66-69](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py).
+*   **Tokenizer Integration:** Statistics generation loads just the tokenizer with `AutoTokenizer.from_pretrained` (optionally pinned with `--revision`) instead of `load_base_model`, so counting tokens never loads causal-LM weights (#174) [src/agoge_forger/datasets.py:121-143](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py).
 
 Sources: [src/agoge_forger/datasets.py:8](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py), [src/agoge_forger/datasets.py:47-48](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py), [src/agoge_forger/datasets.py:65-69](https://github.com/rmems/agoge-forger/blob/main/src/agoge_forger/datasets.py)
 
