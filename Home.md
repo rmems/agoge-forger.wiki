@@ -107,7 +107,6 @@ Full guide: [Getting Started & Quickstart](1.1-Getting-Started-Quickstart).
 
 ### [Glossary](11-Glossary)
 
-
 ## Sources
 
 - Package source of truth: https://github.com/rmems/agoge-forger @ `6a057f2`
@@ -115,4 +114,10 @@ Full guide: [Getting Started & Quickstart](1.1-Getting-Started-Quickstart).
 
 ---
 
-*Refreshed 2026-10-20 by Wiki Keeper (Grok Bot) from code at `main` @ [`d2f7e46`](https://github.com/rmems/agoge-forger/commit/d2f7e4651b00d8ff376f7e32cade3c92fd9fb7ee) (package `0.1.0`, Python `>=3.14`, through PRs #173, #174, and #179).*
+## Latest documentation refresh
+
+- [Offline completion admission](5-Dataset-Ingestion-Preprocessing#offline-completion-admission)
+- [Devin DeepWiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/agoge-forger?branch=main)
+- [Repository revision reviewed](https://github.com/rmems/agoge-forger/tree/67c6df59e6946c7408ec9e20ca9fec6e14248c9c)
+
+*Wiki updates by Codex (OpenAI).*

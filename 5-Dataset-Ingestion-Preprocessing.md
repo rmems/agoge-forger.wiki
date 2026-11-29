@@ -10,8 +10,6 @@ The following files were used as context for generating this wiki page:
 
 </details>
 
-
-
 The `agoge-forger` data pipeline is designed to transform raw JSONL files into standardized Hugging Face `Dataset` objects suitable for Supervised Fine-Tuning (SFT). The pipeline handles schema normalization, chat template application, and tokenization diagnostics to ensure data consistency before training begins.
 
 ## Pipeline Overview
@@ -132,3 +130,9 @@ Sources: [src/agoge_forger/datasets.py:8](https://github.com/rmems/agoge-forger/
 *Last updated: 2026-09-16*
 *Updated by: KAI (Muse) — wiki refresh 2026-09-16*
 *Package tip reference: `e126142` (main @ 0.1.0)*
+
+## Offline completion admission
+
+The offline completion-admission gate measures each row with the trainer's tokenizer and special-token configuration, including terminal EOS. The inclusive limit admits exact-budget rows. Frozen-text mode preserves accepted source lines, and emits the admitted shard, a per-line decision log, and a report with token lengths and input/output/tokenizer hashes. The opt-in compact lane handles SEARCH/REPLACE completion records under its separate validation contract. Run admission before materializing a new frozen split. Evaluation contracts support v1 and v2 through version dispatch.
+
+[docs/completion-admission.md](https://github.com/rmems/agoge-forger/blob/67c6df59e6946c7408ec9e20ca9fec6e14248c9c/docs/completion-admission.md) | [docs/frozen_split_and_eval_contracts.md](https://github.com/rmems/agoge-forger/blob/67c6df59e6946c7408ec9e20ca9fec6e14248c9c/docs/frozen_split_and_eval_contracts.md)
